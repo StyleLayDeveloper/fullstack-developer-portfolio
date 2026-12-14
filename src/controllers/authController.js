@@ -1,12 +1,9 @@
-
 const bcrypt = require("bcrypt");
 
 
-// Проверка логина и пароля администратора
 async function login(req, res) {
     const { username, password } = req.body;
 
-    // Проверяем логин
     if (username !== process.env.ADMIN_USERNAME) {
         return res.status(401).json({
             success: false,
@@ -14,7 +11,6 @@ async function login(req, res) {
         });
     }
 
-    // Проверяем пароль
     const passwordMatch = await bcrypt.compare(
         password,
         process.env.ADMIN_PASSWORD_HASH
@@ -27,7 +23,6 @@ async function login(req, res) {
         });
     }
 
-    // Создаём новую сессию после авторизации
     req.session.regenerate((error) => {
         if (error) {
             return res.status(500).json({
@@ -36,10 +31,8 @@ async function login(req, res) {
             });
         }
 
-        // Назначаем права администратора
         req.session.isAdmin = true;
 
-        // Сохраняем сессию
         req.session.save((error) => {
             if (error) {
                 return res.status(500).json({
@@ -57,14 +50,12 @@ async function login(req, res) {
 }
 
 
-// Проверка статуса авторизации
 function checkAuth(req, res) {
     res.json({
         isAdmin: req.session.isAdmin === true
     });
 }
 
-// Выход администратора из системы
 function logout(req, res) {
     req.session.destroy((error) => {
         if (error) {

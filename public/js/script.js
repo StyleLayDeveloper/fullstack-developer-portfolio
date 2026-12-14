@@ -1,8 +1,3 @@
-
-/* =================================
-   1. ПЕЧАТАЮЩИЙСЯ ТЕРМИНАЛ
-================================= */
-
 const terminal = document.querySelector("#terminal-output");
 
 const terminalMessages = [
@@ -55,14 +50,8 @@ async function typeTerminal() {
 typeTerminal();
 
 
-/* =================================
-   2. ПАДАЮЩИЙ КОД
-================================= */
 
 
-/* =================================
-   2. ПАДАЮЩИЙ КОД
-================================= */
 
 const canvas = document.querySelector("#code-rain");
 const context = canvas?.getContext("2d");
@@ -72,13 +61,11 @@ if (canvas && context && !reducedMotion) {
     const symbols = "01アイウエオカキクケコ{}[]<>/";
     const fontSize = 16;
 
-    // Проверяем, на какой странице находимся
     const isAdminPage = document.querySelector(".admin-container") !== null;
 
     let columns = 0;
     let drops = [];
 
-    // Настройки анимации
     const columnSpacing = isAdminPage ? 20 : fontSize;
     const speed = isAdminPage ? 0.27 : 0.35;
 
@@ -149,14 +136,12 @@ if (canvas && context && !reducedMotion) {
     window.addEventListener("resize", resizeCanvas);
 }
 
-    /* 3. Mobile navigation */
 
     const menuToggle = document.querySelector("#menu-toggle");
     const navigation = document.querySelector("#navigation");
 
     if (menuToggle && navigation) {
 
-        // Открытие и закрытие меню
         menuToggle.addEventListener("click", () => {
             const isOpen = navigation.classList.toggle("active");
 
@@ -167,7 +152,6 @@ if (canvas && context && !reducedMotion) {
             );
         });
 
-        // Закрытие меню после выбора раздела
         navigation.querySelectorAll("a").forEach(link => {
             link.addEventListener("click", () => {
                 navigation.classList.remove("active");
@@ -181,18 +165,14 @@ if (canvas && context && !reducedMotion) {
 
 
 
-    // Находим контактную форму и элемент для отображения статуса
     const contactForm = document.querySelector("#contact-form");
     const formStatus = document.querySelector("#form-status");
 
-    // Проверяем, что форма существует
     if (contactForm && formStatus) {
 
         contactForm.addEventListener("submit", async (event) => {
-            // Отменяем стандартную отправку формы
             event.preventDefault();
 
-            // Получаем данные из полей формы
             const formData = new FormData(contactForm);
 
             const messageData = {
@@ -201,11 +181,9 @@ if (canvas && context && !reducedMotion) {
                 message: formData.get("message")
             };
 
-            // Показываем сообщение об отправке
             formStatus.textContent = "Sending message...";
 
             try {
-                // Отправляем данные на Express-сервер
                 const response = await fetch("/api/messages", {
                     method: "POST",
                     headers: {
@@ -217,19 +195,15 @@ if (canvas && context && !reducedMotion) {
                 const responseText = await response.text();
                 const result = responseText ? JSON.parse(responseText) : {};
 
-                // Проверяем результат отправки
                 if (!response.ok) {
                     throw new Error(result.error || "Something went wrong");
                 }
 
-                // Показываем успешный результат
                 formStatus.textContent = result.message;
 
-                // Очищаем форму
                 contactForm.reset();
 
             } catch (error) {
-                // Показываем ошибку
                 formStatus.textContent = error.message;
             }
         });

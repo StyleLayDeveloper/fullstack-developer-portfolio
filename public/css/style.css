@@ -1,8 +1,3 @@
-
-/* =================================
-   1. ОСНОВНЫЕ НАСТРОЙКИ
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -40,9 +35,6 @@ a {
 }
 
 
-/* =================================
-   2. HEADER
-================================= */
 
 .header {
     width: 100%;
@@ -85,9 +77,6 @@ a {
 
 
 
-/* =================================
-   3. HERO SECTION
-================================= */
 
 .hero {
     min-height: 90vh;
@@ -147,9 +136,6 @@ a {
 
 
 
-/* =================================
-   4. TERMINAL
-================================= */
 
 .terminal {
     width: 100%;
@@ -189,9 +175,6 @@ a {
 
 
 
-/* =================================
-   5. АНИМИРОВАННЫЙ ФОН
-================================= */
 
 .hero {
     isolation: isolate;
@@ -214,9 +197,6 @@ body:has(.admin-container) #code-rain {
     height: 100%;
 }
 
-/* =================================
-   6. АНИМАЦИЯ ТЕРМИНАЛА
-================================= */
 
 .terminal-body {
     min-height: 125px;
@@ -247,9 +227,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   7. ОБЩИЕ СТИЛИ СЕКЦИЙ
-================================= */
 
 .section {
     padding: 110px 0;
@@ -277,9 +254,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   8. ABOUT
-================================= */
 
 .about p {
     max-width: 750px;
@@ -296,9 +270,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   9. SKILLS
-================================= */
 
 .skills-list {
     display: flex;
@@ -328,9 +299,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   10. PROJECTS
-================================= */
 
 .project-card {
     max-width: 650px;
@@ -367,9 +335,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   11. BLOG
-================================= */
 
 .blog p {
     display: inline-block;
@@ -383,9 +348,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   12. CONTACT
-================================= */
 
 .contact-form {
     display: flex;
@@ -445,9 +407,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   13. FOOTER
-================================= */
 
 .footer {
     padding: 35px 0;
@@ -464,10 +423,8 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* 14. Адаптация под планшеты */
 @media (max-width: 768px) {
 
-    /* Шапка */
     .header .container {
         flex-direction: column;
         gap: 20px;
@@ -481,7 +438,6 @@ body:has(.admin-container) #code-rain {
         gap: 14px 20px;
     }
 
-    /* Главный экран */
     .hero {
         min-height: 80vh;
         padding: 60px 0;
@@ -496,7 +452,6 @@ body:has(.admin-container) #code-rain {
         max-width: 550px;
     }
 
-    /* Секции */
     .section {
         padding: 80px 0;
     }
@@ -511,14 +466,12 @@ body:has(.admin-container) #code-rain {
 }
 
 
-/* 15. Адаптация под телефоны */
 @media (max-width: 480px) {
 
     .container {
         width: 92%;
     }
 
-    /* Навигация */
     .navigation {
         gap: 12px 15px;
     }
@@ -527,7 +480,6 @@ body:has(.admin-container) #code-rain {
         font-size: 12px;
     }
 
-    /* Главный экран */
     .hero {
         min-height: 75vh;
         padding: 50px 0;
@@ -556,7 +508,6 @@ body:has(.admin-container) #code-rain {
         min-height: 110px;
     }
 
-    /* Секции */
     .section {
         padding: 65px 0;
     }
@@ -570,13 +521,11 @@ body:has(.admin-container) #code-rain {
         font-size: 14px;
     }
 
-    /* Навыки */
     .skills-list span {
         font-size: 12px;
         padding: 10px 13px;
     }
 
-    /* Проекты */
     .project-card {
         padding: 20px;
     }
@@ -585,7 +534,6 @@ body:has(.admin-container) #code-rain {
         font-size: 20px;
     }
 
-    /* Форма */
     .contact-form input,
     .contact-form textarea {
         padding: 14px;
@@ -600,9 +548,7 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* 16. Мобильное меню */
 
-/* Кнопка гамбургера скрыта на компьютерах */
 .menu-toggle {
     display: none;
     flex-direction: column;
@@ -625,7 +571,6 @@ body:has(.admin-container) #code-rain {
     transition: 0.3s;
 }
 
-/* Мобильная версия */
 @media (max-width: 768px) {
 
     .header .container {
@@ -665,9 +610,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* ================================
-   ADMIN PANEL
-================================ */
 
 .admin-container {
     min-height: 100vh;
@@ -677,7 +619,6 @@ body:has(.admin-container) #code-rain {
     padding: 40px 20px;
 }
 
-/* Login */
 
 .admin-login {
     width: 100%;
@@ -739,7 +680,6 @@ body:has(.admin-container) #code-rain {
     font-size: 13px;
 }
 
-/* Dashboard */
 
 .admin-dashboard {
     width: 100%;
@@ -779,7 +719,6 @@ body:has(.admin-container) #code-rain {
     margin-bottom: 25px;
 }
 
-/* Responsive */
 
 @media (max-width: 480px) {
     .admin-container {
@@ -798,9 +737,6 @@ body:has(.admin-container) #code-rain {
 
 
 
-/* =================================
-   ADMIN MESSAGE CARDS
-================================= */
 
 #messages-list {
     display: grid;
@@ -850,7 +786,6 @@ body:has(.admin-container) #code-rain {
     color: #080808;
 }
 
-/* Code Rain Background */
 #code-rain {
     position: absolute;
     inset: 0;

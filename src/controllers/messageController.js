@@ -1,12 +1,9 @@
-
 const db = require("../database/database");
 
 
-// Сохранение нового сообщения
 function createMessage(req, res) {
     const { name, email, message } = req.body;
 
-    // Проверяем тип данных
     if (
         typeof name !== "string" ||
         typeof email !== "string" ||
@@ -18,12 +15,10 @@ function createMessage(req, res) {
         });
     }
 
-    // Удаляем лишние пробелы по краям
     const cleanName = name.trim();
     const cleanEmail = email.trim();
     const cleanMessage = message.trim();
 
-    // Проверяем, что поля не пустые
     if (!cleanName || !cleanEmail || !cleanMessage) {
         return res.status(400).json({
             success: false,
@@ -31,7 +26,6 @@ function createMessage(req, res) {
         });
     }
 
-    // Сохраняем сообщение в SQLite
     const statement = db.prepare(`
         INSERT INTO messages (name, email, message)
         VALUES (?, ?, ?)
@@ -45,22 +39,29 @@ function createMessage(req, res) {
     });
 }
 
-// Получение всех сообщений из базы данных
 function getMessages(req, res) {
-    const messages = db.prepare(`
-        SELECT id, name, email, message, created_at
-        FROM messages
-        ORDER BY created_at DESC
-    `).all();
+    try {
+        const messages = db.prepare(`
+            SELECT id, name, email, message, created_at
+            FROM messages
+            ORDER BY created_at DESC
+        `).all();
 
-    res.json({
-        success: true,
-        messages
-    });
+        res.json({
+            success: true,
+            messages
+        });
+
+    } catch (error) {
+        console.error("Ошибка при получении сообщений:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Не удалось получить сообщения"
+        });
+    }
 }
 
-
- // Удаление сообщения по ID
 function deleteMessage(req, res) {
     try {
         const { id } = req.params;
@@ -92,7 +93,6 @@ function deleteMessage(req, res) {
     }
 }
 
-// Экспортируем функции контроллера
 module.exports = {
     createMessage,
     getMessages,

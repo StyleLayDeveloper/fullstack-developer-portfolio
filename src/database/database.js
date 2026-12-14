@@ -1,13 +1,9 @@
-
-/* 1. Подключаем SQLite */
 const Database = require("better-sqlite3");
 const path = require("path");
 
-/* 2. Создаём или открываем базу данных */
 const dbPath = path.join(__dirname, "portfolio.db");
 const db = new Database(dbPath);
 
-/* 3. Создаём таблицу сообщений */
 db.prepare(`
     CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -18,7 +14,6 @@ db.prepare(`
     )
 `).run();
 
-/* 4. Экспортируем подключение */
 module.exports = db;
 
 console.log("SQLite database connected successfully!");

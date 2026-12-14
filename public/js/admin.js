@@ -1,9 +1,3 @@
-
-/* =================================
-   ADMIN PANEL
-================================= */
-
-// Находим элементы страницы
 const loginForm = document.querySelector("#login-form");
 const loginSection = document.querySelector("#admin-login");
 const dashboard = document.querySelector("#admin-dashboard");
@@ -12,9 +6,6 @@ const messagesList = document.querySelector("#messages-list");
 const logoutButton = document.querySelector("#logout-button");
 
 
-// =================================
-// Проверка авторизации
-// =================================
 
 async function checkAuth() {
     try {
@@ -36,26 +27,18 @@ async function checkAuth() {
 }
 
 
-// =================================
-// Отображение интерфейса
-// =================================
 
-// Показываем форму входа
 function showLogin() {
     loginSection.hidden = false;
     dashboard.hidden = true;
 }
 
-// Показываем панель администратора
 function showDashboard() {
     loginSection.hidden = true;
     dashboard.hidden = false;
 }
 
 
-// =================================
-// Авторизация администратора
-// =================================
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -92,9 +75,6 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 
-// =================================
-// Загрузка сообщений
-// =================================
 
 async function loadMessages() {
     try {
@@ -116,32 +96,25 @@ async function loadMessages() {
 
         result.messages.forEach((message) => {
 
-            // Создаём карточку сообщения
             const messageElement = document.createElement("article");
 
-            // Имя отправителя
             const nameElement = document.createElement("h3");
             nameElement.textContent = message.name;
 
-            // Email отправителя
             const emailElement = document.createElement("p");
             emailElement.textContent = message.email;
 
-            // Текст сообщения
             const textElement = document.createElement("p");
             textElement.textContent = message.message;
 
-            // Дата отправки
             const dateElement = document.createElement("small");
             dateElement.textContent = message.created_at;
 
-            // Кнопка удаления
             const deleteButton = document.createElement("button");
             deleteButton.classList.add("delete-button");
             deleteButton.dataset.id = message.id;
             deleteButton.textContent = "$ delete";
 
-            // Собираем карточку
             messageElement.append(
                 nameElement,
                 emailElement,
@@ -159,9 +132,6 @@ async function loadMessages() {
 }
 
 
-// =================================
-// Удаление сообщений
-// =================================
 
 messagesList.addEventListener("click", async (event) => {
 
@@ -190,9 +160,6 @@ messagesList.addEventListener("click", async (event) => {
 });
 
 
-// =================================
-// Выход администратора
-// =================================
 
 logoutButton.addEventListener("click", async () => {
     try {
@@ -212,8 +179,5 @@ logoutButton.addEventListener("click", async () => {
 });
 
 
-// =================================
-// Запуск проверки авторизации
-// =================================
 
 checkAuth();
